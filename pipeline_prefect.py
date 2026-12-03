@@ -1,4 +1,3 @@
-
 """Atelier 3 : pipeline Prefect pour le projet atelier-mlops."""
 
 import argparse
@@ -7,7 +6,6 @@ import sys
 from pathlib import Path
 
 from prefect import flow, task
-
 
 # ------------------------------------------------------------------
 # CONFIGURATION
@@ -34,6 +32,7 @@ def test_addition():
 # FONCTIONS UTILITAIRES
 # ------------------------------------------------------------------
 
+
 def run_cmd(cmd: list) -> None:
     """Exécute une commande dans le dossier du projet."""
 
@@ -52,9 +51,7 @@ def run_cmd(cmd: list) -> None:
         print(result.stderr)
 
     if result.returncode != 0:
-        raise RuntimeError(
-            f"Échec de la commande : {' '.join(cmd)}"
-        )
+        raise RuntimeError(f"Échec de la commande : {' '.join(cmd)}")
 
 
 def py(*args: str) -> list:
@@ -65,6 +62,7 @@ def py(*args: str) -> list:
 # ------------------------------------------------------------------
 # TASKS
 # ------------------------------------------------------------------
+
 
 @task(name="Synchroniser le dépôt Git")
 def git_pull_task():
@@ -135,9 +133,7 @@ def train_model_task():
 @task(name="Sauvegarder le modèle")
 def save_model_task():
     if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Modèle non sauvegardé : {MODEL_PATH}"
-        )
+        raise FileNotFoundError(f"Modèle non sauvegardé : {MODEL_PATH}")
 
     print(f"Modèle sauvegardé : {MODEL_PATH}")
 
@@ -145,9 +141,7 @@ def save_model_task():
 @task(name="Charger le modèle")
 def load_model_task():
     if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Modèle introuvable : {MODEL_PATH}"
-        )
+        raise FileNotFoundError(f"Modèle introuvable : {MODEL_PATH}")
 
     print(f"Modèle prêt à être chargé : {MODEL_PATH}")
 
@@ -160,6 +154,7 @@ def evaluate_model_task():
 # ------------------------------------------------------------------
 # FLOWS
 # ------------------------------------------------------------------
+
 
 @flow(name="code")
 def code_flow():
@@ -212,9 +207,7 @@ FLOWS = {
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Pipeline Prefect"
-    )
+    parser = argparse.ArgumentParser(description="Pipeline Prefect")
 
     parser.add_argument(
         "--flow",
