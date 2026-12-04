@@ -14,3 +14,4 @@ print("Scikit-learn version:", sklearn.__version__)
 print("MLflow version:", mlflow.__version__)
 
 print("\nEnvironment is set up correctly!")
+
