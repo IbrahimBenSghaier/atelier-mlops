@@ -386,6 +386,7 @@ RowNumber,CustomerId,Surname,CreditScore,Geography,Gender,Age,Tenure,Balance,Num
 385,15689294,Onyemaechi,705,Germany,Male,44,3,105934.96,1,1,0,82463.69,0
 386,15720910,Black,560,France,Female,66,9,0,1,1,1,15928.49,0
 387,15721181,Oliver,611,Spain,Male,46,6,0,2,1,0,45886.33,0
+
 388,15776433,Greco,730,Spain,Male,62,2,0,2,1,1,186489.95,0
 389,15748936,Whitehead,709,Spain,Female,45,2,0,2,0,1,162922.65,0
 390,15717225,Ikemefuna,544,France,Female,21,10,161525.96,2,1,0,9262.77,0
