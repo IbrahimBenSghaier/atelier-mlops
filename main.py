@@ -33,9 +33,11 @@ def main():
 
         X_train, X_test, y_train, y_test = prepare_data()
 
-        model = train_model(X_train, y_train)
+        model, run_id = train_model(X_train, y_train)
 
         save_model(model)
+
+        evaluate_model(model, X_test, y_test, run_id=run_id)
 
         print("Model trained and saved.")
 

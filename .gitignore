@@ -2,3 +2,8 @@ venv/
 __pycache__/
 *.joblib
 .pytest_cache/
+*.log
+mlflow.db
+mlruns/
+mlartifacts/
+mlflow.log
